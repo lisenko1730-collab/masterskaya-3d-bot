@@ -47,5 +47,28 @@ h(Math,"asinh",xr.asinh,Math.asinh(1e300)===Infinity);h(Math,"atanh",xr.atanh,Ma
 ;require("harlowe")}());
 </script>
 
-</body>
-</html>
+<script>
+  // Ждем, пока страница полностью загрузится
+  document.addEventListener("DOMContentLoaded", function() {
+    
+    // Создаем невидимый аудиоплеер
+    var bgMusic = new Audio("music.mp3");
+    bgMusic.loop = true; // Зацикливаем на повтор
+    bgMusic.volume = 0.5; // Громкость (от 0.0 до 1.0). Можете изменить.
+
+    // Функция для запуска музыки
+    var playMusic = function() {
+      bgMusic.play().catch(function(error) {
+        console.log("Браузер заблокировал автозапуск. Ждем клика.");
+      });
+    };
+
+    // Пытаемся запустить сразу
+    playMusic();
+
+    // Если браузер заблокировал (защита), включаем при первом клике в любом месте
+    document.body.addEventListener("click", function() {
+      playMusic();
+    }, { once: true }); // Сработает только один раз
+  });
+</script></body>
